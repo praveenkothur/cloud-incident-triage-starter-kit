@@ -14,7 +14,11 @@ VALIDATOR = ROOT / "report_validator.py"
 class TestReportValidator(unittest.TestCase):
 
     def run_validator_with_report(self, report_text):
-        original_report = REPORT.read_bytes()
+        original_report = (
+            REPORT.read_bytes()
+            if REPORT.exists()
+            else None
+        )
 
         original_validation = (
             VALIDATION_REPORT.read_bytes()
@@ -23,6 +27,7 @@ class TestReportValidator(unittest.TestCase):
         )
 
         try:
+            REPORT.parent.mkdir(parents=True, exist_ok=True)
             REPORT.write_text(report_text, encoding="utf-8")
 
             result = subprocess.run(
@@ -42,7 +47,10 @@ class TestReportValidator(unittest.TestCase):
             return VALIDATION_REPORT.read_text(encoding="utf-8")
 
         finally:
-            REPORT.write_bytes(original_report)
+            if original_report is not None:
+                REPORT.write_bytes(original_report)
+            elif REPORT.exists():
+                REPORT.unlink()
 
             if original_validation is not None:
                 VALIDATION_REPORT.write_bytes(original_validation)
