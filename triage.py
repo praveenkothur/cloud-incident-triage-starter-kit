@@ -7,6 +7,12 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from structured_report import (
+    build_structured_report,
+    read_validation_status,
+    write_json_report,
+)
+
 ROOT = Path(__file__).resolve().parent
 INCIDENT_DIR = ROOT / "sample_incident"
 PROMPT_FILE = ROOT / "incident_triage_prompt.md"
@@ -150,6 +156,42 @@ Incident: {args.incident}
         )
     else:
         print("WARNING: report_validator.py not found.")
+
+    print("\nGenerating structured JSON report...")
+
+    metrics = json.loads(
+        read_text(INCIDENT_DIR / "metrics.json")
+    )
+
+    deployments = json.loads(
+        read_text(INCIDENT_DIR / "deployment_history.json")
+    )
+
+    validation_status = read_validation_status(
+        output_dir / "report_validation.md"
+    )
+
+    structured_report = build_structured_report(
+        incident_id=args.incident,
+        model=args.model,
+        analysis=analysis,
+        metrics=metrics,
+        deployments=deployments,
+        generated_at=datetime.now().astimezone().isoformat(
+            timespec="seconds"
+        ),
+        validation_status=validation_status,
+        markdown_report_path=str(output_file),
+    )
+
+    json_output_file = output_dir / "incident_analysis.json"
+
+    write_json_report(
+        structured_report,
+        json_output_file,
+    )
+
+    print(f"JSON report saved to: {json_output_file}")
 
 
 if __name__ == "__main__":
