@@ -1,10 +1,16 @@
-# Cloud Incident Triage Starter Kit
+ # Cloud Incident Triage Starter Kit #
+
+[![Python Tests](https://github.com/praveenkothur/cloud-incident-triage-starter-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/praveenkothur/cloud-incident-triage-starter-kit/actions/workflows/tests.yml)
 
 A lightweight AI-assisted incident triage toolkit for cloud, DevOps, SRE, and platform engineers.
 
 This project uses application logs, metrics, and deployment history to generate an evidence-based incident analysis. It combines a local LLM with deterministic evidence summaries and rule-based report validation.
 
 The goal is to help engineers investigate incidents more consistently while keeping human engineers responsible for conclusions and remediation decisions.
+
+## Architecture
+
+See [architecture.md](architecture.md) for the project workflow.
 
 ## Key Features
 
