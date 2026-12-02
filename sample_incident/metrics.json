@@ -1,0 +1,10 @@
+{
+  "time_window_utc": "2026-12-02T15:00:00Z/2026-12-02T15:06:00Z",
+  "http_5xx_rate_percent": 18.5,
+  "baseline_http_5xx_rate_percent": 0.3,
+  "payment_dependency_timeout_rate_percent": 22.0,
+  "checkout_p95_latency_ms": 4200,
+  "baseline_checkout_p95_latency_ms": 650,
+  "cpu_utilization_percent": 42,
+  "memory_utilization_percent": 58
+}

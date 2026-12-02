@@ -1,0 +1,18 @@
+{
+  "deployments": [
+    {
+      "timestamp_utc": "2026-12-02T14:58:00Z",
+      "service": "checkout-api",
+      "version": "v2.4",
+      "change_summary": "Updated payment gateway client timeout and retry configuration",
+      "status": "completed"
+    },
+    {
+      "timestamp_utc": "2026-12-02T13:20:00Z",
+      "service": "checkout-api",
+      "version": "v2.3",
+      "change_summary": "Previous stable version",
+      "status": "completed"
+    }
+  ]
+}

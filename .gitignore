@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+triage.py.bak
+reports/

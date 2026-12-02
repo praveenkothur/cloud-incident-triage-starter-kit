@@ -1,0 +1,16 @@
+{
+  "incident_id": "INC-REPLACE-ME",
+  "scenario": "Describe the incident briefly",
+  "service": "service-name",
+  "environment": "production-or-test",
+  "region": "region-if-known",
+  "incident_start_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "customer_impact": "Known impact only; do not guess",
+  "recent_changes": [],
+  "application_logs": [],
+  "metrics": {},
+  "dependency_status": {},
+  "actions_already_taken": [],
+  "known_constraints": [],
+  "data_sanitized": true
+}

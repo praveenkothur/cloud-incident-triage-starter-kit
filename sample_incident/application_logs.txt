@@ -1,0 +1,7 @@
+# Fictional application logs. All timestamps are UTC.
+2026-12-02T15:00:12Z INFO checkout-api version=v2.4 startup complete
+2026-12-02T15:02:41Z ERROR checkout-api request_id=req-1001 route=/checkout status=500 error="PaymentGatewayTimeout"
+2026-12-02T15:02:44Z ERROR checkout-api request_id=req-1002 route=/checkout status=500 error="PaymentGatewayTimeout"
+2026-12-02T15:03:10Z WARN checkout-api dependency=payment-gateway timeout_ms=3000
+2026-12-02T15:04:03Z ERROR checkout-api request_id=req-1003 route=/checkout status=500 error="PaymentGatewayTimeout"
+2026-12-02T15:05:30Z INFO checkout-api health_check=healthy
